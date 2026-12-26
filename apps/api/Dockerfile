@@ -9,7 +9,7 @@ COPY apps/api ./apps/api
 COPY migrations ./migrations
 COPY assets ./assets
 
-RUN cargo build --release -p peryton-api
+RUN sed -i '/apps\/desktop\/src-tauri/d' Cargo.toml && cargo build --release -p peryton-api
 
 FROM debian:bookworm-slim AS runtime
 WORKDIR /app
