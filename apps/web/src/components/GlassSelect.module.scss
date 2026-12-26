@@ -1,0 +1,129 @@
+@use '../styles/tokens' as *;
+@use '../styles/glass' as *;
+
+.wrap {
+  position: relative;
+  width: 100%;
+}
+
+.trigger {
+  @include glass-input;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  text-align: left;
+  cursor: pointer;
+
+  &:active {
+    transform: scale(0.995);
+  }
+}
+
+.triggerOpen {
+  border-color: var(--blue-azure);
+  box-shadow: 0 0 0 3px rgba(0, 127, 255, 0.22);
+}
+
+.valueText {
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placeholder {
+  color: rgba(153, 204, 255, 0.45);
+}
+
+.caret {
+  color: var(--blue-argentina);
+  flex-shrink: 0;
+  transition: transform 180ms $ease-ios;
+}
+
+.caretOpen {
+  transform: rotate(180deg);
+  color: var(--blue-electric);
+}
+
+.menu {
+  @include glass-frosted($radius-md);
+  position: fixed;
+  z-index: 120;
+  padding: 0.35rem;
+  max-height: 250px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  animation: menuPop 160ms $ease-ios both;
+}
+
+.option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+}
+
+.optionFocused {
+  background: rgba(0, 127, 255, 0.14);
+  color: var(--text-primary);
+}
+
+.optionSelected {
+  background: rgba(0, 127, 255, 0.22);
+  border-color: rgba(82, 232, 255, 0.32);
+  color: var(--text-primary);
+}
+
+.optionMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.optionLabel {
+  font-weight: 500;
+}
+
+.optionHint {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.checkIcon {
+  color: var(--blue-aqua);
+  flex-shrink: 0;
+}
+
+@keyframes menuPop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .caret {
+    animation: none;
+    transition: none;
+  }
+}

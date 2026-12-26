@@ -1,0 +1,9 @@
+{
+  "headingFont": "Nevera, \"IBM Plex Sans\", sans-serif",
+  "bodyFont": "\"IBM Plex Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+  "displayFontLoaded": true,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  }
+}

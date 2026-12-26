@@ -1,0 +1,89 @@
+@use '../styles/tokens' as *;
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(8, 13, 26, 0.72);
+  border: 1px solid rgba(112, 184, 255, 0.14);
+  border-radius: $radius-md;
+  padding: 1.05rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(153, 204, 255, 0.09) 50%,
+      transparent 100%
+    );
+    transform: translateX(-100%);
+    animation: shimmerSweep 1.35s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+.topRow,
+.footRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.line {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(112, 184, 255, 0.14);
+}
+
+.pill {
+  display: block;
+  width: 62px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(112, 184, 255, 0.12);
+}
+
+.w25 { width: 25%; }
+.w30 { width: 30%; }
+.w45 { width: 45%; }
+.w75 { width: 75%; height: 15px; }
+
+.card {
+  min-height: 132px;
+}
+
+.row {
+  height: 52px;
+  padding: 0;
+  border-radius: $radius-sm;
+}
+
+.kanban {
+  min-height: 240px;
+}
+
+.text {
+  height: 16px;
+  padding: 0;
+  border-radius: 6px;
+}
+
+@keyframes shimmerSweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,96 @@
+@use '../styles/tokens' as *;
+@use '../styles/glass' as *;
+
+.wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 32px;
+  border-radius: $radius-sm;
+  border: 1px solid rgba(153, 204, 255, 0.2);
+  background: rgba(8, 14, 34, 0.62);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 140ms ease-out, background-color 140ms ease-out, color 140ms ease-out,
+    transform $transition-press;
+
+  &:hover,
+  &.triggerOpen {
+    border-color: rgba(82, 232, 255, 0.45);
+    background: rgba(0, 127, 255, 0.16);
+    color: var(--text-primary);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.menu {
+  @include glass-frosted($radius-md);
+  position: fixed;
+  z-index: 95;
+  min-width: 176px;
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  animation: actionMenuPop 150ms $ease-ios both;
+}
+
+.item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.52rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+
+  &:hover {
+    background: rgba(0, 127, 255, 0.18);
+    color: var(--text-primary);
+  }
+}
+
+.itemDanger:hover {
+  background: rgba(255, 77, 109, 0.16);
+  color: #ff9bb0;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--blue-electric);
+}
+
+@keyframes actionMenuPop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    animation: none;
+  }
+}

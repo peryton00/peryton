@@ -1,0 +1,22 @@
+{
+  "name": "peryton-workspace",
+  "private": true,
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "build:web": "pnpm --filter web build",
+    "typecheck:web": "pnpm --filter web typecheck",
+    "lint": "eslint apps/web/src apps/mobile/src apps/mobile/app",
+    "test:e2e": "cargo build -p peryton-api && node scripts/test-e2e.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@tauri-apps/cli": "^2.13.1",
+    "embedded-postgres": "18.7.0-beta.19",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "pg": "^8.23.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

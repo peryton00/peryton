@@ -1,0 +1,303 @@
+@use '../styles/tokens' as *;
+@use '../styles/glass' as *;
+
+.layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  @include glass-frosted(0);
+  width: 248px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1rem;
+  border-top: none;
+  border-bottom: none;
+  border-left: none;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.brandLink {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--text-primary);
+}
+
+.brandMark {
+  width: 36px;
+  height: 36px;
+}
+
+.brandName {
+  font-family: $font-display;
+  font-size: 1rem;
+  letter-spacing: 0.22em;
+  color: #ffffff;
+}
+
+.brandSub {
+  font-family: $font-tech;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: $blue-argentina;
+}
+
+.closeMobile {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: $radius-sm;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+  transition: background-color $transition-press, color $transition-press, border-color $transition-press;
+
+  &:hover {
+    color: #ffffff;
+    background: rgba(112, 184, 255, 0.08);
+  }
+}
+
+.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(0, 127, 255, 0.24), rgba(0, 21, 255, 0.14));
+  border-color: rgba(82, 232, 255, 0.32);
+}
+
+.sidebarFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(112, 184, 255, 0.14);
+}
+
+.portalLink {
+  @include btn-secondary;
+  justify-content: flex-start;
+  font-size: 0.84rem;
+}
+
+.userCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: $radius-sm;
+  background: rgba(4, 6, 13, 0.5);
+  border: 1px solid rgba(112, 184, 255, 0.14);
+}
+
+.userEmail {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logoutBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.2rem;
+  display: inline-flex;
+
+  &:hover {
+    color: $status-danger;
+  }
+}
+
+.legalLinks {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.mainWrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileHeader {
+  display: none;
+}
+
+.content {
+  flex: 1;
+  padding: 1.75rem 2rem;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  animation: pageFadeRise 220ms $ease-ios both;
+}
+
+@keyframes pageFadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 200;
+    transform: translateX(-100%);
+    transition: transform $transition-glass;
+  }
+
+  .open {
+    transform: translateX(0);
+  }
+
+  .closeMobile {
+    display: inline-flex;
+  }
+
+  .mobileHeader {
+    @include glass-frosted(0);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  .menuBtn {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: inline-flex;
+  }
+
+  .mobileBrand {
+    font-family: $font-display;
+    letter-spacing: 0.22em;
+    font-size: 0.95rem;
+  }
+
+  .content {
+    padding: 1.25rem 1rem;
+  }
+}
+
+.quickCreateWrap {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+
+.quickMenu {
+  @include glass-frosted(16px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.45rem;
+  min-width: 184px;
+  box-shadow: 0 18px 42px rgba(4, 6, 13, 0.55);
+  animation: pageFadeRise 160ms $ease-ios both;
+}
+
+.quickItem {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+
+  &:hover {
+    background: rgba(112, 184, 255, 0.14);
+  }
+}
+
+.quickFab {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(10, 255, 255, 0.35);
+  background: linear-gradient(135deg, #007fff, #0015ff);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 127, 255, 0.38);
+  transition: transform 180ms $ease-ios;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.quickFabOpen {
+  transform: rotate(45deg);
+
+  &:hover {
+    transform: rotate(45deg);
+  }
+}

@@ -1,0 +1,36 @@
+# Rust
+target/
+**/*.rs.bk
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.mobileprovision
+
+# Node / Web / Mobile
+node_modules/
+.next/
+out/
+dist/
+.expo/
+*.tsbuildinfo
+*.apk
+*.aab
+*.log
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Isolated verification artifacts
+.test-data/
+test-results/
+playwright-report/

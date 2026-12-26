@@ -1,0 +1,207 @@
+@use './tokens' as *;
+
+.offline-banner {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 12px 20px;
+  background: #241571;
+  color: #e8f1ff;
+  text-align: center;
+}
+
+@font-face {
+  font-family: 'Nevera';
+  src: url('../../../../assets/fonts/nevera/Nevera-Regular.otf') format('opentype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Croparo';
+  src: url('../../../../assets/fonts/croparo/Croparo.otf') format('opentype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('../../../../assets/fonts/ibm-plex-sans/ibm-plex-sans-1.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('../../../../assets/fonts/ibm-plex-sans/ibm-plex-sans-2.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('../../../../assets/fonts/ibm-plex-sans/ibm-plex-sans-3.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('../../../../assets/fonts/ibm-plex-sans/ibm-plex-sans-4.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../../../../assets/fonts/ibm-plex-mono/ibm-plex-mono-1.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../../../../assets/fonts/ibm-plex-mono/ibm-plex-mono-2.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../../../../assets/fonts/ibm-plex-mono/ibm-plex-mono-3.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--blue-argentina);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--blue-electric);
+  }
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.tech-id {
+  font-family: var(--font-tech);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.display-title {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+/* Ambient radial backdrop orbs for iOS glass refraction */
+.peryton-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+  }
+
+  &::before {
+    width: 620px;
+    height: 620px;
+    top: -160px;
+    left: -120px;
+    background: radial-gradient(circle, rgba(0, 8, 113, 0.55) 0%, transparent 70%);
+  }
+
+  &::after {
+    width: 540px;
+    height: 540px;
+    bottom: -140px;
+    right: -100px;
+    background: radial-gradient(circle, rgba(0, 127, 255, 0.22) 0%, transparent 70%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Peryton Shades-of-Blue Glass Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 127, 255, 0.45) rgba(4, 6, 13, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(4, 6, 13, 0.42);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 127, 255, 0.55), rgba(15, 82, 186, 0.65));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+
+  &:hover {
+    background: linear-gradient(180deg, rgba(82, 232, 255, 0.8), rgba(0, 127, 255, 0.85));
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+}

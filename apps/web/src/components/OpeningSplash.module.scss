@@ -1,0 +1,168 @@
+@use '../styles/tokens' as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background-color: $bg-canvas;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 260ms $ease-ios;
+}
+
+.exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 127, 255, 0.24) 0%, rgba(0, 8, 113, 0.32) 45%, transparent 72%);
+  opacity: 0;
+  animation: glowIn 700ms $ease-ios forwards;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.svg {
+  overflow: visible;
+}
+
+.reticleCircle {
+  stroke-dasharray: 1207;
+  stroke-dashoffset: 1207;
+  animation: traceCircle 450ms $ease-ios forwards;
+}
+
+.crosshair {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  opacity: 0.55;
+  animation: traceCross 360ms 120ms $ease-ios forwards;
+}
+
+.dot {
+  opacity: 0;
+  animation: fadeIn 220ms 260ms ease-out forwards;
+}
+
+.emblem {
+  transform-origin: 256px 256px;
+  opacity: 0;
+  transform: scale(0.92);
+  animation: emblemIgnite 500ms 250ms $ease-ios forwards;
+}
+
+.eyeGlow {
+  opacity: 0.6;
+  animation: eyePulse 600ms 420ms ease-in-out infinite alternate;
+}
+
+.wordmark {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: wordmarkUp 420ms 620ms $ease-ios forwards;
+}
+
+.brand {
+  font-family: $font-display;
+  font-size: 2.1rem;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  color: #ffffff;
+}
+
+.mantra {
+  margin-top: 0.35rem;
+  font-family: $font-sans;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  color: $blue-argentina;
+}
+
+.skipHint {
+  margin-top: 1.25rem;
+  font-size: 0.72rem;
+  color: rgba(153, 204, 255, 0.45);
+  opacity: 0;
+  animation: fadeIn 250ms 500ms ease-out forwards;
+}
+
+@keyframes glowIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes traceCircle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes traceCross {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes emblemIgnite {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes eyePulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wordmarkUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow,
+  .reticleCircle,
+  .crosshair,
+  .dot,
+  .emblem,
+  .wordmark,
+  .skipHint {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .overlay {
+    transition: opacity 150ms linear;
+  }
+}

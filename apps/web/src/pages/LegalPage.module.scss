@@ -1,0 +1,79 @@
+@use '../styles/tokens' as *;
+@use '../styles/glass' as *;
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 2rem 1.25rem;
+}
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.lockup {
+  height: 54px;
+  width: auto;
+}
+
+.backBtn {
+  @include btn-secondary;
+}
+
+.card {
+  @include glass-clear($radius-lg);
+  padding: 2rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: $radius-pill;
+  font-family: $font-tech;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: $blue-aqua;
+  background: rgba(10, 255, 255, 0.12);
+  border: 1px solid rgba(82, 232, 255, 0.28);
+  margin-bottom: 0.9rem;
+}
+
+.title {
+  margin: 0;
+  font-family: $font-display;
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+}
+
+.updated {
+  margin: 0.35rem 0 1.5rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.prose {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.68;
+
+  h2 {
+    margin: 1.35rem 0 0.45rem;
+    font-size: 1.02rem;
+    color: #ffffff;
+  }
+
+  p {
+    margin: 0;
+  }
+}

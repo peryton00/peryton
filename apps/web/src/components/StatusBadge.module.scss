@@ -1,0 +1,38 @@
+@use '../styles/tokens' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: $radius-pill;
+  font-family: $font-tech;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.healthy {
+  color: $blue-aqua;
+  background: rgba(10, 255, 255, 0.12);
+  border-color: rgba(82, 232, 255, 0.28);
+}
+
+.active {
+  color: $blue-electric;
+  background: rgba(0, 127, 255, 0.16);
+  border-color: rgba(0, 127, 255, 0.32);
+}
+
+.pending {
+  color: $blue-argentina;
+  background: rgba(112, 184, 255, 0.14);
+  border-color: rgba(112, 184, 255, 0.26);
+}
+
+.danger {
+  color: #ff8ca1;
+  background: rgba(255, 77, 109, 0.14);
+  border-color: rgba(255, 77, 109, 0.34);
+}

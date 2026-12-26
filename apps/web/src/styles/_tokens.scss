@@ -1,0 +1,64 @@
+// Peryton Visual Design Tokens — Shades of Blue + Obsidian
+
+$bg-canvas: #04060d;
+$bg-elevated: #080d1a;
+$bg-navy: #000871;
+$bg-midnight: #241571;
+
+$blue-core: #0015ff;
+$blue-azure: #007fff;
+$blue-sapphire: #0f52ba;
+$blue-persian: #2438bd;
+$blue-cerulean: #007ba7;
+$blue-argentina: #70b8ff;
+$blue-sky: #99ccff;
+$blue-electric: #52e8ff;
+$blue-aqua: #0affff;
+$blue-celeste: #adffff;
+
+$status-danger: #ff4d6d;
+$text-primary: #f0f6ff;
+$text-secondary: #99ccff;
+$text-muted: #70b8ff;
+
+$font-display: 'Nevera', 'IBM Plex Sans', sans-serif;
+$font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-tech: 'Croparo', 'IBM Plex Mono', monospace;
+$font-mono: 'IBM Plex Mono', monospace;
+
+$radius-sm: 10px;
+$radius-md: 16px;
+$radius-lg: 20px;
+$radius-pill: 999px;
+
+$ease-ios: cubic-bezier(0.22, 1, 0.36, 1);
+$transition-glass: 220ms $ease-ios;
+$transition-press: 120ms ease-out;
+
+:root {
+  --bg-canvas: #{$bg-canvas};
+  --bg-elevated: #{$bg-elevated};
+  --bg-navy: #{$bg-navy};
+  --bg-midnight: #{$bg-midnight};
+
+  --blue-core: #{$blue-core};
+  --blue-azure: #{$blue-azure};
+  --blue-sapphire: #{$blue-sapphire};
+  --blue-persian: #{$blue-persian};
+  --blue-cerulean: #{$blue-cerulean};
+  --blue-argentina: #{$blue-argentina};
+  --blue-sky: #{$blue-sky};
+  --blue-electric: #{$blue-electric};
+  --blue-aqua: #{$blue-aqua};
+  --blue-celeste: #{$blue-celeste};
+
+  --status-danger: #{$status-danger};
+  --text-primary: #{$text-primary};
+  --text-secondary: #{$text-secondary};
+  --text-muted: #{$text-muted};
+
+  --font-display: #{$font-display};
+  --font-sans: #{$font-sans};
+  --font-tech: #{$font-tech};
+  --font-mono: #{$font-mono};
+}

@@ -1,0 +1,19 @@
+[package]
+name = "peryton-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "peryton_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+peryton-core = { path = "../../../crates/peryton-core" }
+reqwest = { version = "0.12", default-features = false, features = ["cookies", "rustls-tls"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tauri = { version = "2", features = ["tray-icon"] }

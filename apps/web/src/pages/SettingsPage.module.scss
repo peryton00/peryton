@@ -1,0 +1,211 @@
+@use '../styles/tokens' as *;
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.rail {
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  position: sticky;
+  top: 1.25rem;
+}
+
+.railBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: $radius-sm;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out,
+    transform $transition-press;
+
+  &:hover {
+    background: rgba(0, 127, 255, 0.1);
+    color: var(--text-primary);
+  }
+
+  &:active {
+    transform: scale(0.985);
+  }
+}
+
+.railBtnActive {
+  background: rgba(0, 127, 255, 0.18);
+  border-color: rgba(82, 232, 255, 0.32);
+  color: var(--text-primary);
+
+  .railIcon {
+    color: var(--blue-electric);
+    background: rgba(0, 127, 255, 0.22);
+  }
+}
+
+.railIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 14, 34, 0.65);
+  color: var(--blue-argentina);
+  flex-shrink: 0;
+}
+
+.railText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+
+  strong {
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  small {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+}
+
+.panel {
+  min-width: 0;
+}
+
+.panelHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.securityStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.heading {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.notice {
+  font-size: 0.84rem;
+  color: $blue-aqua;
+}
+
+.muted {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pwWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  input {
+    width: 100%;
+    padding-right: 2.5rem;
+  }
+}
+
+.eyeBtn {
+  position: absolute;
+  right: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--blue-electric);
+  }
+}
+
+.logList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.logRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: $radius-sm;
+  background: rgba(4, 6, 13, 0.5);
+  border: 1px solid rgba(112, 184, 255, 0.14);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 140ms ease-out, background-color 140ms ease-out;
+
+  &:hover {
+    border-color: rgba(82, 232, 255, 0.36);
+    background: rgba(0, 127, 255, 0.08);
+  }
+}
+
+.logJson {
+  margin: 0;
+  padding: 0.85rem;
+  border-radius: $radius-sm;
+  background: rgba(4, 6, 13, 0.72);
+  border: 1px solid rgba(112, 184, 255, 0.16);
+  color: var(--blue-sky);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  overflow-x: auto;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .rail {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .railBtn {
+    width: auto;
+    flex-shrink: 0;
+  }
+}

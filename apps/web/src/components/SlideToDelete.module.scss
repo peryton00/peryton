@@ -1,0 +1,54 @@
+@use '../styles/tokens' as *;
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 46px;
+  border-radius: 999px;
+  background: rgba(255, 77, 109, 0.12);
+  border: 1px solid rgba(255, 77, 109, 0.34);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  touch-action: none;
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgba(255, 77, 109, 0.28);
+  pointer-events: none;
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #ff8fa3;
+  pointer-events: none;
+}
+
+.thumb {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #ff4d6d;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  z-index: 2;
+  box-shadow: 0 4px 14px rgba(255, 77, 109, 0.38);
+
+  &:active {
+    cursor: grabbing;
+  }
+}
