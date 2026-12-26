@@ -5,6 +5,7 @@ type DesktopWindow = Window & {
 
 const cache = new Map<string, { body: string; contentType: string }>();
 const baseUrl = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+export const apiUrl = (path: string) => `${baseUrl}${path}`;
 let offline = false;
 
 export function clearOfflineCache() { cache.clear(); }

@@ -20,7 +20,7 @@ import type {
   User,
   WorkspaceSettings,
 } from './types';
-import { apiTransport, clearOfflineCache } from './transport';
+import { apiTransport, apiUrl, clearOfflineCache } from './transport';
 
 export class ApiRequestError extends Error {
   status: number;
@@ -129,7 +129,7 @@ export function subscribeRealtime(scopes: string[], onEvent: () => void): () => 
 
 export function connectRealtimeEvents(): () => void {
   if (typeof EventSource === 'undefined' || eventSource) return () => undefined;
-  const es = new EventSource('/api/v1/events', { withCredentials: true });
+  const es = new EventSource(apiUrl('/api/v1/events'), { withCredentials: true });
   es.onmessage = (ev) => {
     try {
       const payload = JSON.parse(ev.data) as { scope?: string };
