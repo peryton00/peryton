@@ -24,7 +24,7 @@ if (!runRoot.startsWith(dataRoot + path.sep)) throw new Error('Invalid test data
 const log = createWriteStream(path.join(runRoot, 'services.log'));
 const db = new EmbeddedPostgres({
   databaseDir: path.join(runRoot, 'postgres'), user: 'postgres', password: 'peryton-test-only',
-  port: 15432, persistent: true, postgresFlags: ['-h', '127.0.0.1'],
+  port: 15432, persistent: true, postgresFlags: ['-h', '127.0.0.1'], autoRehydrateSymlinks: true,
   onLog: (message) => log.write(String(message) + '\n'), onError: (message) => log.write(String(message) + '\n'),
 });
 const children = [];
