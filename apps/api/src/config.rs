@@ -9,6 +9,7 @@ pub struct Config {
     pub port: u16,
     pub cors_origin: String,
     pub cookie_secure: bool,
+    pub cookie_same_site_none: bool,
     pub run_migrations: bool,
 }
 
@@ -42,6 +43,12 @@ impl Config {
                 return Err("VAULT_ENCRYPTION_KEY must not be all zeros in secure mode".to_string());
             }
         }
+        let cookie_same_site_none = env::var("COOKIE_SAME_SITE")
+            .map(|v| v.eq_ignore_ascii_case("none"))
+            .unwrap_or(false);
+        if cookie_same_site_none && !cookie_secure {
+            return Err("COOKIE_SAME_SITE=none requires COOKIE_SECURE=true".to_string());
+        }
         let run_migrations = env::var("RUN_MIGRATIONS")
             .map(|v| v == "true" || v == "1")
             .unwrap_or(false);
@@ -53,6 +60,7 @@ impl Config {
             port,
             cors_origin,
             cookie_secure,
+            cookie_same_site_none,
             run_migrations,
         })
     }

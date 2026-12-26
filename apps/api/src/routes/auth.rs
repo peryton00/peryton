@@ -62,20 +62,20 @@ struct UserRow {
     auth_version: i64,
 }
 
-fn build_access_cookie(token: String, secure: bool) -> Cookie<'static> {
+fn build_access_cookie(token: String, secure: bool, same_site_none: bool) -> Cookie<'static> {
     Cookie::build((ACCESS_COOKIE_NAME, token))
         .http_only(true)
         .secure(secure)
-        .same_site(SameSite::Lax)
+        .same_site(if same_site_none { SameSite::None } else { SameSite::Lax })
         .path("/")
         .build()
 }
 
-fn build_refresh_cookie(token: String, secure: bool) -> Cookie<'static> {
+fn build_refresh_cookie(token: String, secure: bool, same_site_none: bool) -> Cookie<'static> {
     Cookie::build((REFRESH_COOKIE_NAME, token))
         .http_only(true)
         .secure(secure)
-        .same_site(SameSite::Lax)
+        .same_site(if same_site_none { SameSite::None } else { SameSite::Lax })
         .path("/api/v1/auth")
         .max_age(time::Duration::days(REFRESH_TOKEN_DAYS))
         .build()
@@ -147,11 +147,16 @@ pub async fn login(
     )
     .await;
 
-    let cookie = build_access_cookie(access_token.clone(), state.config.cookie_secure);
+    let cookie = build_access_cookie(
+        access_token.clone(),
+        state.config.cookie_secure,
+        state.config.cookie_same_site_none,
+    );
     Ok((
         jar.add(cookie).add(build_refresh_cookie(
             raw_refresh.clone(),
             state.config.cookie_secure,
+            state.config.cookie_same_site_none,
         )),
         Json(AuthResponse {
             access_token,
@@ -270,11 +275,16 @@ pub async fn refresh(
 
     tx.commit().await?;
 
-    let cookie = build_access_cookie(access_token.clone(), state.config.cookie_secure);
+    let cookie = build_access_cookie(
+        access_token.clone(),
+        state.config.cookie_secure,
+        state.config.cookie_same_site_none,
+    );
     Ok((
         jar.add(cookie).add(build_refresh_cookie(
             raw_refresh.clone(),
             state.config.cookie_secure,
+            state.config.cookie_same_site_none,
         )),
         Json(AuthResponse {
             access_token,
